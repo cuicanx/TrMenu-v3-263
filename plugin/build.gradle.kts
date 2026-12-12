@@ -64,7 +64,7 @@ dependencies {
     taboo("top.maplex.arim:Arim:1.2.13")
 
     // Libraries
-    compileOnly("org.apache.commons:commons-lang3:3.17.0")
+    compileOnly("org.apache.commons:commons-lang3:3.22.0")
 
     // Server Core
     compileOnly("ink.ptms.core:v12005:12005-minimize:mapped")
