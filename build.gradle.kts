@@ -8,7 +8,7 @@ plugins {
     // [kibi 26.x 真适配] 2.0.40 起支持 NMSProxyPackager（PR #43），
     // 会把 @NMSProxy / nmsProxy 实现类写入 META-INF/taboolib/nms-proxy/index，
     // 供 6.3 在 26.x 做运行时 NMS 译名转译。2.0.27 无此能力。
-    id("io.izzel.taboolib") version "2.0.40"
+    id("io.izzel.taboolib") version "3.0.4"
 }
 
 // 这段。一言难尽，但我不想动 (依托)
