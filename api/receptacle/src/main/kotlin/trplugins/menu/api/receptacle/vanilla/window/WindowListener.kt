@@ -40,7 +40,16 @@ object WindowListener {
                 if (MinecraftVersion.isUniversal) {
                     slot = e.packet.read<Int>("slotNum")!!
                     button = e.packet.read<Int>("buttonNum")!!
-                    clickType = ReceptacleClickType.from(e.packet.read<Any>("clickType").toString(), button, slot) ?: return
+                    // MC 26.x 把点击类型字段从 clickType 改名为 containerInput（枚举常量不变：
+                    // PICKUP/QUICK_MOVE/SWAP/CLONE/THROW/QUICK_CRAFT/PICKUP_ALL）。
+                    // 先按旧字段读，读不到则回退新字段，避免 NoSuchFieldException 中断处理器、
+                    // 导致 e.isCancelled 失效而让点击落到原版箱子里。
+                    val rawClickType = try {
+                        e.packet.read<Any>("clickType")
+                    } catch (t: Throwable) {
+                        e.packet.read<Any>("containerInput")
+                    }
+                    clickType = ReceptacleClickType.from(rawClickType.toString(), button, slot) ?: return
                 } else if (MinecraftVersion.majorLegacy >= 10900) {
                     slot = e.packet.read<Int>("slot")!!
                     button = e.packet.read<Int>("button")!!
