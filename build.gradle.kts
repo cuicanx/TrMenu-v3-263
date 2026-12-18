@@ -4,7 +4,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     java
     idea
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm") version "2.5.0"
     // [kibi 26.x 真适配] 2.0.40 起支持 NMSProxyPackager（PR #43），
     // 会把 @NMSProxy / nmsProxy 实现类写入 META-INF/taboolib/nms-proxy/index，
     // 供 6.3 在 26.x 做运行时 NMS 译名转译。2.0.27 无此能力。
