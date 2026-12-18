@@ -1,3 +1,11 @@
+// [kibi 26.x 适配] 先评估被 taboo(project(...)) 依赖的子模块，
+// 避免 TabooLib 2.0.40 在依赖解析阶段递归配置子项目时触发 afterEvaluate 冲突。
+evaluationDependsOn(":common")
+evaluationDependsOn(":api:receptacle")
+evaluationDependsOn(":api:action")
+evaluationDependsOn(":module:database")
+evaluationDependsOn(":module:migrate")
+
 taboolib {
     description {
         name(rootProject.name)

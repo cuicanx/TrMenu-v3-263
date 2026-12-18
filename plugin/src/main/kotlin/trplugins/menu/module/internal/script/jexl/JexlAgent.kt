@@ -3,7 +3,7 @@ package trplugins.menu.module.internal.script.jexl
 import com.google.common.collect.Maps
 import org.bukkit.Bukkit
 import taboolib.expansion.JexlCompiledScript
-// TabooLib 6.2.4 起 JexlHelper object 被移除，改为顶层属性 defaultJexlCompiler（JexlHelper.kt）
+// TabooLib 6.3 起 JexlHelper object 已移除，改为顶层属性 defaultJexlCompiler（JexlHelperKt）
 import taboolib.expansion.defaultJexlCompiler
 import trplugins.menu.module.display.MenuSession
 import trplugins.menu.module.internal.data.Metadata

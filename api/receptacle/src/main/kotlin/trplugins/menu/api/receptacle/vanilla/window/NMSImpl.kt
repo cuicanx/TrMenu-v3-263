@@ -13,6 +13,7 @@ import taboolib.library.reflex.Reflex.Companion.getProperty
 import taboolib.library.reflex.Reflex.Companion.setProperty
 import taboolib.library.reflex.Reflex.Companion.unsafeInstance
 import taboolib.module.nms.MinecraftVersion
+import taboolib.module.nms.NMSProxy
 import taboolib.module.nms.sendPacket
 import taboolib.platform.util.isAir
 import trplugins.menu.api.receptacle.vanilla.window.StaticInventory.inventoryView
@@ -21,7 +22,13 @@ import trplugins.menu.api.receptacle.vanilla.window.StaticInventory.staticInvent
 /**
  * @author Arasple
  * @date 2020/12/4 21:25
+ *
+ * [kibi 26.x 真适配] 标注 @NMSProxy：Gradle 插件 2.0.40 的 NMSProxyPackager 会把本类
+ * 打进 META-INF/taboolib/nms-proxy/index，由 TabooLib 6.3 在 26.x 运行时把
+ * v1_16_R3 这类旧 Spigot 译名动态转译为当前服务端的真实类名/字段名。
+ * 旧的 2.0.27 无此机制，导致「只加载、菜单功能全废」。
  */
+@NMSProxy
 class NMSImpl : NMS() {
 
     private val emptyItemStack: net.minecraft.server.v1_16_R3.ItemStack? = CraftItemStack.asNMSCopy((ItemStack(Material.AIR)))
